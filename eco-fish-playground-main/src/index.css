@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 200 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 20% 15%;
+
+    --primary: 180 40% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 80% 55%;
+    --secondary-foreground: 200 20% 15%;
+
+    --muted: 180 10% 95%;
+    --muted-foreground: 200 10% 45%;
+
+    --accent: 180 30% 92%;
+    --accent-foreground: 180 40% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 200 15% 88%;
+    --input: 200 15% 88%;
+    --ring: 180 40% 30%;
+
+    --radius: 0.5rem;
+
+    --hero-overlay: 180 40% 15%;
+    --trending-bg: 180 40% 30%;
+    --section-alt: 180 10% 97%;
+  }
+
+  .dark {
+    --background: 200 20% 8%;
+    --foreground: 0 0% 95%;
+    --card: 200 20% 12%;
+    --card-foreground: 0 0% 95%;
+    --popover: 200 20% 12%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 180 40% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 45 80% 55%;
+    --secondary-foreground: 200 20% 10%;
+    --muted: 200 15% 18%;
+    --muted-foreground: 200 10% 60%;
+    --accent: 200 15% 18%;
+    --accent-foreground: 180 40% 60%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 200 15% 22%;
+    --input: 200 15% 22%;
+    --ring: 180 40% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .hero-overlay {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--hero-overlay) / 0.85) 0%,
+      hsl(var(--hero-overlay) / 0.5) 100%
+    );
+  }
+
+  .section-alt {
+    background-color: hsl(var(--section-alt));
+  }
+
+  .accent-bar {
+    @apply w-1 bg-secondary;
+  }
+
+  .trending-badge {
+    background-color: hsl(var(--trending-bg));
+    @apply text-primary-foreground px-4 py-1 text-sm font-semibold rounded;
+  }
+}
